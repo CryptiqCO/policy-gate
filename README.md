@@ -1,3 +1,35 @@
 # policy-gate
 
-Go module for evaluating agent action policies; fuller docs land once the CLI stabilizes.
+Go library and CLI for evaluating lightweight **allow / deny / review** rules on `{tool, actor}` agent actions—useful for gating cryptographic automation safely.
+
+## Try the CLI
+
+From the repository root, run the evaluator against bundled fixtures:
+
+```sh
+go run ./cmd/policygate fixtures/baseline-policy.json fixtures/sample-action.json
+```
+
+The command prints the decision (`allow`, `deny`, or `review`) on stdout.
+
+## Test the module
+
+```sh
+go test ./...
+```
+
+## Library sketch
+
+```go
+package main
+
+import "github.com/CrypticCO/policy-gate/policy"
+
+func main() {
+	rules := []policy.PolicyRule{
+		{Priority: 10, Tool: "filesystem:delete", Decision: "deny"},
+	}
+	decision := policy.Evaluate(policy.AgentAction{Tool: "filesystem:delete"}, rules)
+	_ = decision
+}
+```
