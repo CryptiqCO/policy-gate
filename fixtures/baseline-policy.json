@@ -1,0 +1,5 @@
+[
+  { "priority": 5, "tool": "filesystem:delete", "decision": "deny" },
+  { "priority": 3, "tool": "filesystem:write", "decision": "review" },
+  { "priority": 1, "decision": "allow" }
+]
