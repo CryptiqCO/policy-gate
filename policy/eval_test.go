@@ -1,6 +1,8 @@
 package policy_test
 
 import (
+	"encoding/json"
+	"os"
 	"testing"
 
 	"github.com/CrypticCO/policy-gate/policy"
@@ -33,5 +35,20 @@ func TestDenyBeatsBroadAllow(t *testing.T) {
 func TestDefaultsToReview(t *testing.T) {
 	if got := policy.Evaluate(policy.AgentAction{Tool: "unknown"}, nil); got != "review" {
 		t.Fatalf("expected review, got %s", got)
+	}
+}
+
+func TestBaselineFixtureDeniesDestructiveTool(t *testing.T) {
+	policyBytes, err := os.ReadFile("../fixtures/baseline-policy.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rules []policy.PolicyRule
+	if err := json.Unmarshal(policyBytes, &rules); err != nil {
+		t.Fatal(err)
+	}
+	got := policy.Evaluate(policy.AgentAction{Tool: "filesystem:delete", Actor: "cleanup-agent"}, rules)
+	if got != "deny" {
+		t.Fatalf("expected deny, got %s", got)
 	}
 }
