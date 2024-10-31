@@ -33,3 +33,6 @@ func main() {
 	_ = decision
 }
 ```
+## Module path
+
+The published import path is `github.com/CrypticCO/policy-gate/policy` for library code and `github.com/CrypticCO/policy-gate/cmd/policygate` for the CLI main package.
